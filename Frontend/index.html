@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Belleza | Salón de belleza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#inicio" class="logo">✿ Belleza</a>
+    <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#agendar">Agendar</a>
+        <a href="#mis-citas">Mis citas</a>
+    </nav>
+    <div id="zonaUsuario"></div>
+</header>
+
+<section class="hero" id="inicio">
+    <div class="hero-texto">
+        <p class="etiqueta">Salón de belleza</p>
+        <h1>Realza tu belleza natural</h1>
+        <p>Pestañas, cejas, uñas, cabello y maquillaje con profesionales que cuidan cada detalle.</p>
+        <a href="#agendar" class="btn btn-rosa">Agenda tu cita</a>
+    </div>
+</section>
+
+<section class="seccion" id="servicios">
+    <h2 class="titulo">Nuestros servicios</h2>
+    <p class="subtitulo">Elige el que más te guste</p>
+    <div class="grid" id="listaServicios"></div>
+</section>
+
+<section class="seccion fondo-suave nosotras">
+    <div class="nosotras-img"></div>
+    <div>
+        <h2 class="titulo izq">Un espacio para ti</h2>
+        <p>Un lugar tranquilo donde te atendemos con productos de calidad y mucho cariño. Reserva en línea en menos de un minuto.</p>
+        <ul class="check">
+            <li>Atención personalizada</li>
+            <li>Productos de calidad</li>
+            <li>Reserva fácil y rápida</li>
+        </ul>
+    </div>
+</section>
+
+<section class="seccion" id="agendar">
+    <h2 class="titulo">Agenda tu cita</h2>
+    <p class="subtitulo">Inicia sesión y reserva tu espacio</p>
+    <div class="tarjeta formulario">
+        <label>Servicio</label>
+        <select id="citaServicio"></select>
+        <label>Fecha</label>
+        <input type="date" id="citaFecha">
+        <label>Hora</label>
+        <input type="time" id="citaHora">
+        <button class="btn btn-rosa ancho" onclick="agendarCita()">Reservar cita</button>
+    </div>
+</section>
+
+<section class="seccion fondo-suave" id="mis-citas">
+    <h2 class="titulo">Mis citas</h2>
+    <p class="subtitulo" id="subCitas">Inicia sesión para ver tus citas</p>
+    <div class="grid" id="listaCitas"></div>
+</section>
+
+<footer class="footer">✿ Belleza · Proyecto trimestre · Spring Boot + MySQL</footer>
+
+<!-- Ventana de login / registro -->
+<div class="modal" id="modal">
+    <div class="modal-caja">
+        <button class="cerrar" onclick="cerrarModal()">×</button>
+        <div class="tabs">
+            <button id="tabLogin" class="tab activa" onclick="cambiarTab('login')">Ingresar</button>
+            <button id="tabRegistro" class="tab" onclick="cambiarTab('registro')">Registrarme</button>
+        </div>
+
+        <div id="formLogin">
+            <input id="logEmail" type="email" placeholder="Email">
+            <input id="logPassword" type="password" placeholder="Contraseña">
+            <button class="btn btn-rosa ancho" onclick="login()">Entrar</button>
+        </div>
+
+        <div id="formRegistro" class="oculto">
+            <input id="regNombre" placeholder="Nombre completo">
+            <input id="regEmail" type="email" placeholder="Email">
+            <input id="regPassword" type="password" placeholder="Contraseña (mín. 6)">
+            <button class="btn btn-rosa ancho" onclick="registrar()">Crear cuenta</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
